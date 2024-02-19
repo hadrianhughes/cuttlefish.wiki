@@ -19,6 +19,10 @@ To enable this in my language, lazy evaluation could be opt-in. Crucially:
 
 It will also be important that **lazy functions do not include effects**. This could be achieved by asserting that no statements in a lazy function return a member of the `EffectResult` type class.
 
-## Automatically figuring out lazy functions
+## Disallowing lazy functions with effects
 
-Alternatively, it might be possible for the compiler to look in the body of each function for statements that resolve to an `EffectResult`; if it doesn’t find one, that function is marked as lazy.
+Using an opt-in approach, if a function is marked as lazy but that function (or a function called from within that function) performs an effect, then the function will exhibit unexpected behaviour. For that reason, it will be important to figure out whether a function performs an effect, whether indirectly or via one of the functions it calls.
+
+This could be done by searching a function for any statements that return an `EffectResult`, and throwing a compilation error if one is found in a function marked as lazy. The same check would have to be performed recursively in any functions called from within the function in question.
+
+Alternatively to the opt-in strategy, the same sort of check could be performed on each function during compilation and if no `EffectResult` is found, that function will be marked as lazy automatically.
