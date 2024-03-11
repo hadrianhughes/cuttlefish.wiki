@@ -15,3 +15,4 @@ A programming language that is as ‘correct’ and rigorous as Haskell or Rust,
 ## Design
 
 - [Types](Types)
+- [Data structures](Data-structures)
